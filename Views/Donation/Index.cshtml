@@ -1,0 +1,148 @@
+﻿@model List<GiftOfTheGiversFoundation.Models.Models.ResourceDonation>
+
+@{
+    ViewData["Title"] = "Resource Donations";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h2>Resource Donations</h2>
+            
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+            
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+            }
+
+            <div class="mb-3">
+                <a href="@Url.Action("Create")" class="btn btn-success">
+                    <i class="fas fa-hand-holding-heart"></i> Make New Donation
+                </a>
+                <a href="/" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Donor</th>
+                                <th>Item Type</th>
+                                <th>Description</th>
+                                <th>Quantity</th>
+                                <th>Donation Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var donation in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @donation.DonorName<br>
+                                        <small class="text-muted">@donation.DonorEmail</small>
+                                    </td>
+                                    <td>@donation.ItemType</td>
+                                    <td>@donation.ItemDescription</td>
+                                    <td>@donation.Quantity</td>
+                                    <td>@donation.DonationType</td>
+                                    <td>@donation.DonationDate.ToString("yyyy-MM-dd")</td>
+                                    <td>
+                                        <span class="badge @GetStatusBadgeClass(donation.Status)">
+                                            @donation.Status
+                                        </span>
+                                        @if (Context.Session.GetString("UserRole") == "Admin")
+                                        {
+                                            <div class="mt-1">
+                                                <select class="form-select form-select-sm status-select" data-donation-id="@donation.DonationID">
+                                                    <!-- FIXED: Using proper Razor syntax -->
+                                                    <option value="Pending" selected="@(donation.Status == "Pending")">Pending</option>
+                                                    <option value="Received" selected="@(donation.Status == "Received")">Received</option>
+                                                    <option value="Distributed" selected="@(donation.Status == "Distributed")">Distributed</option>
+                                                </select>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a href="@Url.Action("Details", new { id = donation.DonationID })" class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                        @if (Context.Session.GetString("UserRole") == "Admin")
+                                        {
+                                            <a href="@Url.Action("Edit", new { id = donation.DonationID })" class="btn btn-warning btn-sm">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                            <a href="@Url.Action("Delete", new { id = donation.DonationID })" class="btn btn-danger btn-sm">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <h4>No donations yet</h4>
+                    <p>Be the first to make a donation to support disaster relief efforts.</p>
+                    <a href="@Url.Action("Create")" class="btn btn-success">Make First Donation</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // AJAX status update for admins
+        $(document).ready(function() {
+            $('.status-select').change(function() {
+                var donationId = $(this).data('donation-id');
+                var newStatus = $(this).val();
+                
+                $.post('@Url.Action("UpdateStatus")', { id: donationId, status: newStatus })
+                    .done(function(response) {
+                        if (response.success) {
+                            showNotification('Status updated successfully!', 'success');
+                        } else {
+                            showNotification('Error updating status: ' + response.message, 'error');
+                        }
+                    })
+                    .fail(function() {
+                        showNotification('Error updating status', 'error');
+                    });
+            });
+            
+            function showNotification(message, type) {
+                // Simple notification - you can replace with toastr or similar
+                alert(message);
+            }
+        });
+    </script>
+}
+
+@functions {
+    public string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Pending" => "bg-warning",
+            "Received" => "bg-info",
+            "Distributed" => "bg-success",
+            _ => "bg-secondary"
+        };
+    }
+}

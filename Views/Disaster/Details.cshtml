@@ -1,0 +1,89 @@
+﻿@model GiftOfTheGiversFoundation.Models.Models.DisasterIncident
+
+@{
+    ViewData["Title"] = "Incident Details";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-info-circle"></i> Incident Details
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Title:</dt>
+                        <dd class="col-sm-9">@Model.Title</dd>
+
+                        <dt class="col-sm-3">Description:</dt>
+                        <dd class="col-sm-9">@Model.Description</dd>
+
+                        <dt class="col-sm-3">Location:</dt>
+                        <dd class="col-sm-9">@Model.Location</dd>
+
+                        <dt class="col-sm-3">Incident Date:</dt>
+                        <dd class="col-sm-9">@Model.IncidentDate.ToString("yyyy-MM-dd")</dd>
+
+                        <dt class="col-sm-3">Severity:</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge @GetSeverityBadgeClass(Model.Severity)">
+                                @Model.Severity
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-3">Status:</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge @GetStatusBadgeClass(Model.Status)">
+                                @Model.Status
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-3">Reported By:</dt>
+                        <dd class="col-sm-9">@Model.ReportedByUser?.FullName</dd>
+
+                        <dt class="col-sm-3">Reported Date:</dt>
+                        <dd class="col-sm-9">@Model.ReportedDate.ToString("yyyy-MM-dd HH:mm")</dd>
+                    </dl>
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Edit", new { id = Model.IncidentID })" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    public string GetSeverityBadgeClass(string severity)
+    {
+        return severity switch
+        {
+            "Low" => "bg-success",
+            "Medium" => "bg-warning",
+            "High" => "bg-orange",
+            "Critical" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+
+    public string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Reported" => "bg-info",
+            "Verified" => "bg-primary",
+            "In Progress" => "bg-warning",
+            "Resolved" => "bg-success",
+            _ => "bg-secondary"
+        };
+    }
+}

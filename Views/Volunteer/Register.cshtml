@@ -1,0 +1,86 @@
+﻿@model GiftOfTheGiversFoundation.Models.Models.Volunteer
+
+@{
+    ViewData["Title"] = "Register as Volunteer";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-user-plus"></i> Join Our Volunteer Team
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Register">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Skills" class="form-label">Skills & Expertise *</label>
+                            <select asp-for="Skills" class="form-control" multiple size="4">
+                                <option value="First Aid/Medical">First Aid/Medical</option>
+                                <option value="Search & Rescue">Search & Rescue</option>
+                                <option value="Construction">Construction</option>
+                                <option value="Cooking/Food Prep">Cooking/Food Prep</option>
+                                <option value="Logistics">Logistics</option>
+                                <option value="Communication">Communication</option>
+                                <option value="Counseling">Counseling</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="IT/Technical">IT/Technical</option>
+                                <option value="Language Translation">Language Translation</option>
+                            </select>
+                            <small class="form-text text-muted">Hold Ctrl to select multiple skills</small>
+                            <span asp-validation-for="Skills" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Availability" class="form-label">Availability *</label>
+                            <select asp-for="Availability" class="form-control">
+                                <option value="">Select Availability</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Weekends">Weekends Only</option>
+                                <option value="Emergency">Emergency Response Only</option>
+                            </select>
+                            <span asp-validation-for="Availability" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                            <input asp-for="PhoneNumber" class="form-control" placeholder="Enter your phone number" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="AdditionalNotes" class="form-label">Additional Notes</label>
+                            <textarea asp-for="AdditionalNotes" class="form-control" rows="3" placeholder="Any additional information about your availability, experience, or preferences"></textarea>
+                            <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-info-circle"></i> Important Information</h6>
+                            <p class="mb-0">By registering as a volunteer, you agree to be contacted for disaster relief efforts based on your availability and skills.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-user-check"></i> Register as Volunteer
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to List
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

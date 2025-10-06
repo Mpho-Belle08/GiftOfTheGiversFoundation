@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Gift Of The Givers Foundation</h1>
+
+    @if (Context.Session.GetString("UserEmail") != null)
+    {
+        <div class="alert alert-success mt-4">
+            <h4>Welcome, @Context.Session.GetString("UserEmail")!</h4>
+            <p>You are logged in as: <strong>@Context.Session.GetString("UserRole")</strong></p>
+            <div class="mt-3">
+                <a href="/Account/Logout" class="btn btn-warning">Logout</a>
+            </div>
+        </div>
+
+        <!-- Dashboard for logged-in users -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Report Incident</h5>
+                        <p class="card-text">Report a new disaster incident.</p>
+                        <a asp-controller="Disaster" asp-action="Create" class="btn btn-primary">Report</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Make Donation</h5>
+                        <p class="card-text">Donate resources to relief efforts.</p>
+                        <a asp-controller="Donation" asp-action="Create" class="btn btn-primary">Donate</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Volunteer</h5>
+                        <p class="card-text">Join volunteer efforts.</p>
+                        <a asp-controller="Volunteer" asp-action="Register" class="btn btn-primary">Volunteer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <p class="lead">Providing hope and assistance to communities affected by natural disasters.</p>
+
+        <div class="mt-4">
+            <a href="/Account/Register" class="btn btn-primary btn-lg me-3">Join Us</a>
+            <a href="/Account/Login" class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+
+        <!-- Public information -->
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Report Incidents</h5>
+                        <p class="card-text">Help communities by reporting disaster incidents in your area.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Make Donations</h5>
+                        <p class="card-text">Support relief efforts by donating resources or funds.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Volunteer</h5>
+                        <p class="card-text">Join our team of volunteers and make a difference.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
