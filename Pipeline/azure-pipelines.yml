@@ -92,3 +92,29 @@ stages:
               appType: 'webApp'
               appName: 'giftgivers-dev'
               package: '$(Pipeline.Workspace)/drop/**/*.zip'
+
+- stage: Load_Test
+  displayName: 'Load and Stress Testing'
+  dependsOn: Deploy_Development
+  condition: succeeded()
+  jobs:
+  - job: LoadTest
+    displayName: 'Execute Load Tests'
+    pool:
+      vmImage: 'windows-latest'
+    steps:
+    - task: DotNetCoreCLI@2
+      displayName: 'Run Load Test Simulations'
+      inputs:
+        command: 'test'
+        projects: '**/*IntegrationTests/*.csproj'
+        arguments: '--filter "LoadTestSimulations" --configuration Release'
+    
+    - task: AzureLoadTest@1
+      displayName: 'Run Azure Load Test'
+      inputs:
+        azureSubscription: 'Azure-GiftOfGivers'
+        loadTestConfigFile: 'loadtest.yaml'
+        resourceGroup: 'GiftOfGivers-RG'
+        loadTestResource: 'GiftOfGivers-LoadTest'
+        testName: 'GiftOfGivers-Performance-Test'

@@ -1,0 +1,7 @@
+﻿version: 1.0
+testName: GiftOfGivers_Load_Test
+testPlan: loadtest.jmx
+engineInstances: 1
+failureCriteria:
+  - avgResponseTime > 1000
+  - errorRate > 5
